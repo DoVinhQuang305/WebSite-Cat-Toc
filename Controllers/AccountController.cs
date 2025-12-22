@@ -94,7 +94,7 @@ namespace QuanLyTiemCatToc.Controllers
                 }
                 else if (roleName.Equals("Customer", StringComparison.OrdinalIgnoreCase) || roleName.Equals("KhachHang", StringComparison.OrdinalIgnoreCase) || roleName.Equals("User", StringComparison.OrdinalIgnoreCase))
                 {
-                    return RedirectToAction("Dashboard", "CustomerPortal");
+                    return RedirectToAction("Index", "Home");
                 }
                 else
                 {

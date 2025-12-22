@@ -4,43 +4,50 @@
     Layout = "~/Views/Shared/_PublicLayout.cshtml";
 }
 
-<section class="container" style="padding:24px 0;">
-    <h1 style="margin:0 0 16px;">Lịch sử giao dịch</h1>
-    <form method="post" style="display:flex; gap:12px; align-items:end; margin-bottom:24px; border:1px solid #eee; padding:16px; border-radius:8px;">
-        <div style="flex:1;">
-            <label>Số điện thoại</label>
-            <input class="form-control" type="tel" name="phone" value="@ViewBag.Phone" placeholder="Nhập số điện thoại" required />
-        </div>
-        <button class="btn primary" type="submit">Tìm kiếm</button>
-    </form>
+<section class="container py-4">
+    <h1 class="h2 mb-4">Lịch sử giao dịch</h1>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+    <div class="card p-4 mb-4">
+        <form method="post" class="d-flex flex-wrap gap-2 align-items-end">
+            <div class="flex-grow-1">
+                <label for="phone-input" class="form-label">Số điện thoại</label>
+                <input id="phone-input" class="form-control" type="tel" name="phone" value="@ViewBag.Phone" placeholder="Nhập số điện thoại" @(ViewBag.IsLockedPhone == true ? "readonly" : "") required />
+                @if (ViewBag.IsLockedPhone == true)
+                {
+                    <small class="text-muted">Đang dùng số điện thoại từ tài khoản đã đăng nhập.</small>
+                }
+            </div>
+            <button class="btn btn-warning text-dark" type="submit" @(ViewBag.IsLockedPhone == true ? "disabled" : "")>Tìm kiếm</button>
+        </form>
+    </div>
 
     @if (Model != null && Model.Any())
     {
-        <div style="display:grid; gap:12px;">
+        <div class="list-group">
             @foreach (var inv in Model)
             {
-                <div style="border:1px solid #eee; border-radius:12px; padding:16px;">
-                    <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:12px;">
+                <a href="/Invoices/Details/@inv.InvoiceId" class="list-group-item list-group-item-action flex-column align-items-start card mb-3 p-3">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">Hóa đơn #@inv.InvoiceId</h5>
+                        <small>@inv.CreatedAt?.ToString("dd/MM/yyyy HH:mm")</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between align-items-center">
                         <div>
-                            <div style="font-weight:600; margin-bottom:4px;">Hóa đơn #@inv.InvoiceId</div>
-                            <div style="color:#666; font-size:14px;">@inv.CreatedAt?.ToString("dd/MM/yyyy HH:mm")</div>
-                            <div style="color:#666; font-size:14px;">Nhân viên: @(inv.Staff?.FullName ?? "-")</div>
+                            <p class="mb-1 text-muted">Nhân viên: @(inv.Staff?.FullName ?? "-")</p>
+                            <small>@inv.PaymentMethod</small>
                         </div>
-                        <div style="text-align:right;">
-                            <div style="font-weight:700; font-size:18px; margin-bottom:4px;">@String.Format("{0:N0} đ", inv.FinalAmount)</div>
-                            <div style="font-size:12px; color:#666;">@inv.PaymentMethod</div>
-                        </div>
+                        <h4 class="text-warning">@String.Format("{0:N0} đ", inv.FinalAmount)</h4>
                     </div>
-                    <div style="margin-top:12px; padding-top:12px; border-top:1px solid #eee;">
-                        <a class="btn light" href="/Invoices/Details/@inv.InvoiceId">Xem chi tiết</a>
-                    </div>
-                </div>
+                </a>
             }
         </div>
     }
     else if (ViewBag.Phone != null)
     {
-        <div style="text-align:center; padding:40px; color:#666;">Không tìm thấy hóa đơn nào.</div>
+        <div class="card p-5 text-center text-muted">Không tìm thấy hóa đơn nào.</div>
     }
 </section>
 

@@ -27,12 +27,13 @@
         </div>
         <div>
             <h3 style="margin:0 0 12px;">Bản đồ</h3>
-            <div style="width:100%; height:300px; background:#f0f0f0; border:1px solid #eee; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#666;">
-                <div style="text-align:center;">
-                    <i class="fas fa-map-marker-alt" style="font-size:32px; margin-bottom:8px;"></i><br />
-                    Bản đồ Google Maps<br />
-                    <small>(Nhúng iframe Google Maps tại đây)</small>
-                </div>
+            <div
+                style="width:100%; height:320px; border:1px solid #eee; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.08);">
+                <iframe
+                    title="Bản đồ cửa hàng"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.486669214925!2d106.7010858248179!3d10.773988789374627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f46fd67ea19%3A0x57881ba4c546af7a!2zUGjDtMyBIMSRaSBiw7TMoyBOZ3V5w6rMg24gSHXDqsyjLCBOZ3V5w6rMg24gSHXDqsyjLCBC4bq_biBOZ2jDqSwgUXXhuq1uIDEsIFRow6BuaCBwaOG7kSBI4buTIENow60gTWluaCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1766403181005!5m2!1svi!2s"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
     </div>
@@ -41,7 +42,8 @@
         <h3 style="margin:0 0 12px;">Gửi phản hồi</h3>
         @if (TempData["SuccessMessage"] != null)
         {
-            <div style="border:1px solid #28a745; color:#155724; background:#d4edda; padding:12px; border-radius:8px; margin-bottom:16px;">
+            <div
+                style="border:1px solid #28a745; color:#155724; background:#d4edda; padding:12px; border-radius:8px; margin-bottom:16px;">
                 @TempData["SuccessMessage"]
             </div>
         }
@@ -62,4 +64,3 @@
         </form>
     </div>
 </section>
-

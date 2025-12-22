@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace QuanLyTiemCatToc.Models;
 
+[Index("ProductId", Name = "IX_InvoiceDetails_ProductID")]
 public partial class InvoiceDetail
 {
     [Key]
@@ -18,12 +19,6 @@ public partial class InvoiceDetail
     [Column("ServiceID")]
     public int? ServiceId { get; set; }
 
-    [Column("ProductID")]
-    public int? ProductId { get; set; }
-
-    [StringLength(20)]
-    public string? ItemType { get; set; } // "Service" hoặc "Product"
-
     public int? Quantity { get; set; }
 
     [Column(TypeName = "decimal(12, 2)")]
@@ -32,15 +27,21 @@ public partial class InvoiceDetail
     [Column(TypeName = "decimal(23, 2)")]
     public decimal? Subtotal { get; set; }
 
+    [Column("ProductID")]
+    public int? ProductId { get; set; }
+
+    [StringLength(20)]
+    public string? ItemType { get; set; }
+
     [ForeignKey("InvoiceId")]
     [InverseProperty("InvoiceDetails")]
     public virtual Invoice Invoice { get; set; } = null!;
 
-    [ForeignKey("ServiceId")]
-    [InverseProperty("InvoiceDetails")]
-    public virtual Service? Service { get; set; }
-
     [ForeignKey("ProductId")]
     [InverseProperty("InvoiceDetails")]
     public virtual Product? Product { get; set; }
+
+    [ForeignKey("ServiceId")]
+    [InverseProperty("InvoiceDetails")]
+    public virtual Service? Service { get; set; }
 }

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace QuanLyTiemCatToc.Models;
 
@@ -37,7 +36,6 @@ public partial class Appointment
 
     [ForeignKey("CustomerId")]
     [InverseProperty("Appointments")]
-    [ValidateNever]
     public virtual Customer Customer { get; set; } = null!;
 
     [InverseProperty("Appointment")]

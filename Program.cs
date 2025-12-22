@@ -1,6 +1,9 @@
 using System;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 using Microsoft.EntityFrameworkCore;
 using QuanLyTiemCatToc.Models;
 using QuanLyTiemCatToc.Services;
@@ -26,7 +29,23 @@ builder.Services.AddDbContext<QuanLyTiemCatTocContext>(options =>
 builder.Services.AddScoped<StorefrontComposer>();
 
 // Cấu hình Authentication
-builder.Services.AddAuthentication("CookieAuth")
+var jwtKey = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtKey))
+{
+    jwtKey = "CHANGE_ME_SUPER_SECRET_KEY_32BYTES_LONG";
+}
+
+if (Encoding.UTF8.GetByteCount(jwtKey) < 32)
+{
+    throw new InvalidOperationException("Jwt:Key must be at least 32 bytes for HS256.");
+}
+
+builder.Services.AddAuthentication(options =>
+    {
+        options.DefaultAuthenticateScheme = "CookieAuth";
+        options.DefaultSignInScheme = "CookieAuth";
+        options.DefaultChallengeScheme = "CookieAuth";
+    })
     .AddCookie("CookieAuth", options =>
     {
         options.LoginPath = "/Account/Login";
@@ -36,6 +55,24 @@ builder.Services.AddAuthentication("CookieAuth")
         options.SlidingExpiration = true;
         options.Cookie.HttpOnly = true;
         options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+    })
+    .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
+    {
+        var issuer = builder.Configuration["Jwt:Issuer"] ?? "QuanLyTiemCatToc";
+        var audience = builder.Configuration["Jwt:Audience"] ?? "QuanLyTiemCatTocMobile";
+        var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
+
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateIssuerSigningKey = true,
+            ValidateLifetime = true,
+            ValidIssuer = issuer,
+            ValidAudience = audience,
+            IssuerSigningKey = signingKey,
+            ClockSkew = TimeSpan.FromMinutes(1)
+        };
     });
 
 var app = builder.Build();
@@ -54,6 +91,8 @@ app.UseSession();
 // Authentication phải được gọi trước Authorization
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.MapControllers();
 
 app.MapControllerRoute(
     name: "areas",

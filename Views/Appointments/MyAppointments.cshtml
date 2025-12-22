@@ -6,20 +6,31 @@
     Layout = "~/Views/Shared/_PublicLayout.cshtml";
 }
 
-<section class="container" style="padding:24px 0;">
-    <h1 style="margin:0 0 16px;">Lịch hẹn của tôi</h1>
-    <form method="post" style="display:flex; gap:12px; align-items:end; margin-bottom:24px; border:1px solid #eee; padding:16px; border-radius:8px;">
-        @Html.AntiForgeryToken()
-        <div style="flex:1;">
-            <label>Số điện thoại</label>
-            <input class="form-control" type="tel" name="phone" value="@ViewBag.Phone" placeholder="Nhập số điện thoại đã đặt lịch" required />
-        </div>
-        <button class="btn primary" type="submit">Tìm kiếm</button>
-    </form>
+<section class="container py-4">
+    <h1 class="h2 mb-4">Lịch hẹn của tôi</h1>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="card p-4 mb-4">
+        <form method="post" class="d-flex flex-wrap gap-2 align-items-end">
+            @Html.AntiForgeryToken()
+            <div class="flex-grow-1">
+                <label for="phone-input" class="form-label">Số điện thoại</label>
+                <input id="phone-input" class="form-control" type="tel" name="phone" value="@ViewBag.Phone" placeholder="Nhập số điện thoại đã đặt lịch" @(ViewBag.IsLockedPhone == true ? "readonly" : "") required />
+                @if (ViewBag.IsLockedPhone == true)
+                {
+                    <small class="text-muted">Đang dùng số điện thoại từ tài khoản đã đăng nhập.</small>
+                }
+            </div>
+            <button class="btn btn-warning text-dark" type="submit" @(ViewBag.IsLockedPhone == true ? "disabled" : "")>Tìm kiếm</button>
+        </form>
+    </div>
 
     @if (TempData["SuccessMessage"] != null)
     {
-        <div style="border:1px solid #28a745; color:#155724; background:#d4edda; padding:12px; border-radius:8px; margin-bottom:16px;">
+        <div class="alert alert-success">
             @TempData["SuccessMessage"]
         </div>
     }
@@ -35,7 +46,7 @@
             ["No-show"] = "Vắng mặt"
         };
 
-        <div style="display:grid; gap:12px;">
+        <div class="list-group">
             @foreach (var apt in Model)
             {
                 var serviceNames = apt.AppointmentDetails?
@@ -45,34 +56,36 @@
                     .ToList() ?? new List<string>();
 
                 var serviceDisplay = serviceNames.Any() ? string.Join(", ", serviceNames) : "Đang cập nhật";
-                <div style="border:1px solid #eee; border-radius:12px; padding:16px;">
-                    <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:12px;">
-                        <div>
-                            <div style="font-weight:600; margin-bottom:4px;">@serviceDisplay</div>
-                            <div style="color:#666; font-size:14px;">@apt.AppointmentDate.ToString("dd/MM/yyyy") @apt.AppointmentTime.ToString("HH:mm")</div>
-                            <div style="color:#666; font-size:14px;">Nhân viên: @(apt.Staff?.FullName ?? "Chưa phân công")</div>
-                        </div>
-                        <div style="display:flex; gap:8px; align-items:center;">
-                            @{
-                                var statusClass = apt.Status switch
-                                {
-                                    "Completed" => "background:#28a745; color:#fff;",
-                                    "Confirmed" => "background:#007bff; color:#fff;",
-                                    "Cancelled" => "background:#dc3545; color:#fff;",
-                                    _ => "background:#ffc107; color:#000;"
-                                };
-                                var statusKey = string.IsNullOrWhiteSpace(apt.Status) ? "Pending" : apt.Status;
-                                var statusLabel = statusTranslations.TryGetValue(statusKey, out string label) ? label : statusKey;
-                            }
-                            <span style="padding:4px 8px; border-radius:4px; font-size:12px; @statusClass">@statusLabel</span>
-                            @if (apt.Status != "Completed" && apt.Status != "Cancelled")
+                
+                <div class="list-group-item list-group-item-action flex-column align-items-start card mb-3 p-3">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">@serviceDisplay</h5>
+                        <small>@apt.AppointmentDate.ToString("dd/MM/yyyy") @apt.AppointmentTime.ToString("HH:mm")</small>
+                    </div>
+                    <p class="mb-1 text-muted">Nhân viên: @(apt.Staff?.FullName ?? "Chưa phân công")</p>
+                    
+                    <div class="d-flex align-items-center justify-content-between mt-2">
+                        @{
+                            var statusClass = apt.Status switch
                             {
-                                <form method="post" action="/Appointments/Cancel/@apt.AppointmentId" style="display:inline;">
-                                    @Html.AntiForgeryToken()
-                                    <button class="btn" type="submit" style="padding:6px 12px; font-size:14px; background:#dc3545; color:#fff; border:none;">Hủy</button>
-                                </form>
-                            }
-                        </div>
+                                "Completed" => "bg-success",
+                                "Confirmed" => "bg-primary",
+                                "Cancelled" => "bg-danger",
+                                "No-show" => "bg-secondary",
+                                _ => "bg-warning text-dark"
+                            };
+                            var statusKey = string.IsNullOrWhiteSpace(apt.Status) ? "Pending" : apt.Status;
+                            var statusLabel = statusTranslations.TryGetValue(statusKey, out string label) ? label : statusKey;
+                        }
+                        <span class="badge @statusClass">@statusLabel</span>
+                        
+                        @if (apt.Status != "Completed" && apt.Status != "Cancelled")
+                        {
+                            <form method="post" action="/Appointments/Cancel/@apt.AppointmentId" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-sm btn-outline-danger" type="submit" onclick="return confirm('Bạn có chắc chắn muốn hủy lịch hẹn này không?');">Hủy</button>
+                            </form>
+                        }
                     </div>
                 </div>
             }
@@ -80,7 +93,7 @@
     }
     else if (ViewBag.Phone != null)
     {
-        <div style="text-align:center; padding:40px; color:#666;">Không tìm thấy lịch hẹn nào.</div>
+        <div class="card p-5 text-center text-muted">Không tìm thấy lịch hẹn nào.</div>
     }
 </section>
 

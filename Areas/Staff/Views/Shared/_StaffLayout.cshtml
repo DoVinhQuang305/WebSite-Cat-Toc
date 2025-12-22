@@ -21,20 +21,20 @@
                     <a class="nav-link text-uppercase" asp-area="Staff" asp-controller="Home" asp-action="Index">Bảng điều khiển</a>
                 </li>
             </ul>
-            <ul class="navbar-nav ms-auto align-items-center">
+            <ul class="navbar-nav ml-auto align-items-center">
                 @if (User.Identity.IsAuthenticated)
                 {
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="fas fa-user-circle me-1"></i>@User.Identity.Name
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle mr-1"></i>@User.Identity.Name
                         </a>
-                        <div class="dropdown-menu dropdown-menu-end">
-                            <a class="dropdown-item" asp-area="Staff" asp-controller="Home" asp-action="Index"><i class="fas fa-home me-2 text-primary"></i>Trang chủ</a>
+                        <div class="dropdown-menu dropdown-menu-right">
+                            <a class="dropdown-item" asp-area="Staff" asp-controller="Home" asp-action="Index"><i class="fas fa-home mr-2 text-primary"></i>Trang chủ</a>
                             <div class="dropdown-divider"></div>
                             <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" id="logoutForm">
                                 @Html.AntiForgeryToken()
                                 <button type="submit" class="dropdown-item text-danger">
-                                    <i class="fas fa-sign-out-alt me-2"></i>Đăng xuất
+                                    <i class="fas fa-sign-out-alt mr-2"></i>Đăng xuất
                                 </button>
                             </form>
                         </div>
@@ -60,6 +60,12 @@
                             <a class="nav-link @(ViewBag.ActiveMenu == "Appointments" ? "active" : "")" asp-area="Staff" asp-controller="Appointments" asp-action="Index">
                                 <i class="nav-icon fas fa-calendar-check"></i>
                                 <p>Lịch hẹn của tôi</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewBag.ActiveMenu == "ProductOrders" ? "active" : "")" asp-area="Staff" asp-controller="ProductOrders" asp-action="Index">
+                                <i class="nav-icon fas fa-box-open"></i>
+                                <p>Đơn mỹ phẩm</p>
                             </a>
                         </li>
                          <li class="nav-item">

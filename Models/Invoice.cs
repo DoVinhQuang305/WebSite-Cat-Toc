@@ -36,6 +36,12 @@ public partial class Invoice
     [Column(TypeName = "datetime")]
     public DateTime? CreatedAt { get; set; }
 
+    [StringLength(30)]
+    public string? FulfillmentStatus { get; set; }
+
+    [StringLength(255)]
+    public string? ShippingAddress { get; set; }
+
     [ForeignKey("AppointmentId")]
     [InverseProperty("Invoices")]
     public virtual Appointment? Appointment { get; set; }

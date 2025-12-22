@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using QuanLyTiemCatToc.Models;
@@ -16,6 +17,12 @@ namespace QuanLyTiemCatToc.Areas.Admin.Controllers
         public InvoicesController(QuanLyTiemCatTocContext context)
         {
             _context = context;
+        }
+
+        public override void OnActionExecuting(ActionExecutingContext context)
+        {
+            ViewBag.ActiveMenu = "Invoices";
+            base.OnActionExecuting(context);
         }
 
         public async Task<IActionResult> Index(DateTime? fromDate, DateTime? toDate, string? paymentMethod, int page = 1, int pageSize = 10)

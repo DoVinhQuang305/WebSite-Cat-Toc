@@ -70,8 +70,8 @@
                 <h5 class="mb-0">Danh sách sản phẩm</h5>
                 <small class="text-muted">Tìm thấy @Model.Products.Count sản phẩm</small>
             </div>
-            <a href="/Cart" class="btn btn-outline-light">
-                <i class="fa-solid fa-bag-shopping me-2"></i>Giỏ hàng (@Model.Cart.TotalQuantity)
+            <a href="/Cart" class="btn btn-light text-dark shadow-sm border-0">
+                <i class="fa-solid fa-bag-shopping me-2"></i>Giỏ hàng (<span class="cart-count-display" data-cart-count-target>@Model.Cart.TotalQuantity</span>)
             </a>
         </div>
 
@@ -114,7 +114,7 @@
                                         <input type="hidden" name="productId" value="@product.ProductId" />
                                         <div class="input-group input-group-sm">
                                             <input type="number" name="quantity" class="form-control bg-black text-white border-secondary" value="1" min="1" max="10" />
-                                            <button class="btn btn-outline-light" type="submit"><i class="fa-solid fa-cart-plus"></i></button>
+                                            <button class="btn btn-light add-to-cart-btn text-dark fw-semibold border-0" type="submit"><i class="fa-solid fa-cart-plus"></i></button>
                                         </div>
                                     </form>
                                 </div>

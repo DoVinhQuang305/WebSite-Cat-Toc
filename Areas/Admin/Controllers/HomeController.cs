@@ -1,6 +1,7 @@
 using System.Linq;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.EntityFrameworkCore;
 using QuanLyTiemCatToc.Models;
 
@@ -15,6 +16,12 @@ namespace QuanLyTiemCatToc.Areas.Admin.Controllers
         public HomeController(QuanLyTiemCatTocContext context)
         {
             _context = context;
+        }
+
+        public override void OnActionExecuting(ActionExecutingContext context)
+        {
+            ViewBag.ActiveMenu = "Home";
+            base.OnActionExecuting(context);
         }
 
         public IActionResult Index()

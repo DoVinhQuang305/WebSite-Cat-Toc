@@ -23,7 +23,8 @@ namespace QuanLyTiemCatToc.Controllers
             var services = await _context.Services.Where(s => s.IsActive == true).OrderBy(s => s.ServiceName).ToListAsync();
             ViewBag.Services = services;
             ViewBag.SelectedServiceIds = (serviceIds ?? new List<int>()).Distinct().ToList();
-            ViewData["StaffId"] = new SelectList(await _context.Users.Where(u => u.IsActive == true).OrderBy(u => u.FullName).ToListAsync(), "UserId", "FullName");
+            var staffList = await GetActiveStaffAsync();
+            ViewData["StaffId"] = new SelectList(staffList, "UserId", "FullName");
 
             var (loggedInUser, loggedInCustomer) = await ResolveLoggedInCustomerAsync();
             PrepareBookingPrefill(loggedInUser, loggedInCustomer);
@@ -57,7 +58,8 @@ namespace QuanLyTiemCatToc.Controllers
             {
                 ViewBag.Services = availableServices;
                 ViewBag.SelectedServiceIds = selectedServiceIds;
-                ViewData["StaffId"] = new SelectList(await _context.Users.Where(u => u.IsActive == true).OrderBy(u => u.FullName).ToListAsync(), "UserId", "FullName", staffId);
+                var staffList = await GetActiveStaffAsync();
+                ViewData["StaffId"] = new SelectList(staffList, "UserId", "FullName", staffId);
                 return View();
             }
 
@@ -228,6 +230,19 @@ namespace QuanLyTiemCatToc.Controllers
                 ViewBag.BookingPrefill = new Dictionary<string, string>();
                 ViewBag.IsCustomerLoggedIn = false;
             }
+        }
+
+        private Task<List<User>> GetActiveStaffAsync()
+        {
+            return _context.Users
+                .Include(u => u.Role)
+                .Where(u => u.IsActive == true
+                            && u.Role != null
+                            && (u.Role.RoleName == "Staff"
+                                || u.Role.RoleName == "NhanVien"
+                                || u.Role.RoleName == "Nhân viên"))
+                .OrderBy(u => u.FullName)
+                .ToListAsync();
         }
     }
 }

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using QuanLyTiemCatToc.Models;
@@ -18,6 +19,12 @@ namespace QuanLyTiemCatToc.Areas.Admin.Controllers
         {
             _context = context;
             _env = env;
+        }
+
+        public override void OnActionExecuting(ActionExecutingContext context)
+        {
+            ViewBag.ActiveMenu = "Users";
+            base.OnActionExecuting(context);
         }
 
         public async Task<IActionResult> Index(int? roleId, bool? isActive, int page = 1, int pageSize = 10)

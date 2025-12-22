@@ -138,7 +138,6 @@ C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\obj\Debug\
 C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\obj\Debug\net8.0\ref\QuanLyTiemCatToc.dll
 C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\bin\Debug\net8.0\BCrypt.Net-Next.dll
 C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\obj\Debug\net8.0\scopedcss\Areas\Admin\Views\Shared\_AdminLayout.cshtml.rz.scp.css
-C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\obj\Debug\net8.0\QuanLyTiemCatToc.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\bin\Debug\net8.0\Microsoft.AspNetCore.JsonPatch.dll
 C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\bin\Debug\net8.0\Newtonsoft.Json.dll
@@ -146,3 +145,5 @@ C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\bin\Debug\
 C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\bin\Debug\net8.0\X.PagedList.dll
 C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\bin\Debug\net8.0\X.PagedList.Mvc.Core.dll
 C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\bin\Debug\net8.0\X.PagedList.Web.Common.dll
+C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\obj\Debug\net8.0\QuanLyTiemCatToc.sourcelink.json
+C:\Users\taoka\Documents\Do_an\CNPM\QuanLyTiemCatToc\QuanLyTiemCatToc\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll

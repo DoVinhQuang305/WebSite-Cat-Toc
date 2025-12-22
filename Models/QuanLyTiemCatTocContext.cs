@@ -27,9 +27,9 @@ public partial class QuanLyTiemCatTocContext : DbContext
 
     public virtual DbSet<InvoiceDetail> InvoiceDetails { get; set; }
 
-    public virtual DbSet<Role> Roles { get; set; }
-
     public virtual DbSet<Product> Products { get; set; }
+
+    public virtual DbSet<Role> Roles { get; set; }
 
     public virtual DbSet<Service> Services { get; set; }
 
@@ -41,12 +41,7 @@ public partial class QuanLyTiemCatTocContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-    {
-        if (!optionsBuilder.IsConfigured)
-        {
-            optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=QuanLyTiemCatToc;Trusted_Connection=True;MultipleActiveResultSets=True;TrustServerCertificate=True");
-        }
-    }
+        => optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=QuanLyTiemCatToc;Trusted_Connection=True;MultipleActiveResultSets=True;TrustServerCertificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -127,28 +122,21 @@ public partial class QuanLyTiemCatTocContext : DbContext
 
             entity.HasOne(d => d.Invoice).WithMany(p => p.InvoiceDetails).HasConstraintName("FK_InvDet_Invoices");
 
-            entity.HasOne(d => d.Service)
-                .WithMany(p => p.InvoiceDetails)
-                .HasConstraintName("FK_InvDet_Services")
-                .OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(d => d.Product).WithMany(p => p.InvoiceDetails)
+                .OnDelete(DeleteBehavior.SetNull)
+                .HasConstraintName("FK_InvDet_Products");
 
-            entity.HasOne(d => d.Product)
-                .WithMany(p => p.InvoiceDetails)
-                .HasConstraintName("FK_InvDet_Products")
-                .OnDelete(DeleteBehavior.SetNull);
-
-            // Constraint: phải có ServiceID HOẶC ProductID (không được cả hai hoặc không có)
-            entity.HasCheckConstraint("CK_InvoiceDetail_ServiceOrProduct",
-                "([ServiceID] IS NOT NULL AND [ProductID] IS NULL) OR ([ServiceID] IS NULL AND [ProductID] IS NOT NULL)");
+            entity.HasOne(d => d.Service).WithMany(p => p.InvoiceDetails)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_InvDet_Services");
         });
 
         modelBuilder.Entity<Product>(entity =>
         {
             entity.HasKey(e => e.ProductId).HasName("PK__Products__B40CC6CD12345678");
 
-            entity.Property(e => e.StockQuantity).HasDefaultValue(0);
-            entity.Property(e => e.IsActive).HasDefaultValue(true);
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.IsActive).HasDefaultValue(true);
         });
 
         modelBuilder.Entity<Role>(entity =>

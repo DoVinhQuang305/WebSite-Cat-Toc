@@ -10,6 +10,10 @@
         if (badge) {
             badge.textContent = quantity;
         }
+
+        document.querySelectorAll("[data-cart-count-target], .cart-count-display").forEach(el => {
+            el.textContent = quantity;
+        });
     };
 
     const showToast = (message, success = true) => {
@@ -33,6 +37,58 @@
             alert.classList.add("fade");
             setTimeout(() => alert.remove(), 300);
         }, 3000);
+    };
+
+    const loadGooglePlaces = (apiKey, onLoaded) => {
+        if (window.google && window.google.maps && window.google.maps.places) {
+            if (typeof onLoaded === "function") onLoaded();
+            return;
+        }
+        if (!apiKey) return;
+
+        const existing = document.getElementById("google-places-script");
+        if (existing) {
+            existing.addEventListener("load", () => {
+                if (typeof onLoaded === "function") onLoaded();
+            });
+            return;
+        }
+
+        const script = document.createElement("script");
+        script.id = "google-places-script";
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places`;
+        script.async = true;
+        script.defer = true;
+        script.onload = () => {
+            if (typeof onLoaded === "function") onLoaded();
+        };
+        document.head.appendChild(script);
+    };
+
+    const initAddressAutocomplete = () => {
+        const addressInput = document.querySelector(".address-autocomplete");
+        if (!addressInput) return;
+
+        const apiKey = document.querySelector('meta[name="google-places-key"]')?.content;
+        const setup = () => {
+            if (!(window.google && window.google.maps && window.google.maps.places)) return;
+            const autocomplete = new google.maps.places.Autocomplete(addressInput, {
+                types: ["address"],
+                componentRestrictions: { country: "vn" }
+            });
+            autocomplete.addListener("place_changed", () => {
+                const place = autocomplete.getPlace();
+                if (place && place.formatted_address) {
+                    addressInput.value = place.formatted_address;
+                }
+            });
+        };
+
+        if (window.google && window.google.maps && window.google.maps.places) {
+            setup();
+        } else {
+            loadGooglePlaces(apiKey, setup);
+        }
     };
 
     const registerAjaxForm = (form, options = {}) => {
@@ -72,6 +128,11 @@
                     showToast(data.message, data.success !== false);
                 }
 
+                if (data.redirectUrl) {
+                    window.location.href = data.redirectUrl;
+                    return;
+                }
+
                 if (typeof options.onSuccess === "function") {
                     options.onSuccess(data, form);
                 }
@@ -94,6 +155,10 @@
         document.querySelectorAll(".cart-remove-form").forEach(form => registerAjaxForm(form, {
             onSuccess: () => window.location.reload()
         }));
+        document.querySelectorAll(".cart-checkout-form").forEach(form => registerAjaxForm(form, {
+            onSuccess: () => window.location.reload()
+        }));
+        initAddressAutocomplete();
     };
 
     if (document.readyState === "loading") {

@@ -18,6 +18,11 @@ body.dark-mode {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     min-height: 100vh;
     position: relative;
+    overflow-x: hidden;
+}
+
+html {
+    overflow-x: hidden;
 }
 
 body.admin-shell {
@@ -25,11 +30,30 @@ body.admin-shell {
         radial-gradient(circle at 80% 20%, rgba(244, 197, 92, 0.15), transparent 55%),
         #070a12;
     color: var(--staff-strong);
+    overflow-x: hidden;
 }
 
 body.admin-shell .wrapper,
 body.admin-shell .content-wrapper {
     background: linear-gradient(180deg, rgba(8, 10, 18, 0.92), rgba(4, 6, 12, 0.95));
+    overflow-x: hidden;
+}
+
+.filter-toolbar .form-control,
+.filter-toolbar .form-select {
+    min-height: 44px;
+    padding-right: 2.5rem;
+    width: 100%;
+}
+
+.filter-toolbar select.form-select {
+    min-width: 170px;
+}
+
+.status-filter {
+    min-width: 180px;
+    padding-left: 0.9rem;
+    padding-right: 2.8rem;
 }
 
 body.admin-shell .info-box,

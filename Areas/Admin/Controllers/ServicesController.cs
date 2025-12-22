@@ -1,6 +1,7 @@
 using System.Linq;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.EntityFrameworkCore;
 using QuanLyTiemCatToc.Models;
 using X.PagedList;
@@ -18,6 +19,12 @@ namespace QuanLyTiemCatToc.Areas.Admin.Controllers
         {
             _context = context;
             _env = env;
+        }
+
+        public override void OnActionExecuting(ActionExecutingContext context)
+        {
+            ViewBag.ActiveMenu = "Services";
+            base.OnActionExecuting(context);
         }
 
         // GET: Admin/Services

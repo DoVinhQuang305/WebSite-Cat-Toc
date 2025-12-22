@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -22,21 +22,21 @@ public partial class Product
     public decimal Price { get; set; }
 
     [StringLength(50)]
-    public string? Category { get; set; } // Ví dụ: "Dầu gội", "Kem dưỡng", "Sản phẩm chăm sóc tóc"
+    public string? Category { get; set; }
 
-    public int StockQuantity { get; set; } // Số lượng tồn kho
+    public int StockQuantity { get; set; }
 
     [StringLength(50)]
-    public string? Unit { get; set; } // Đơn vị: "Chai", "Lọ", "Tuýp", etc.
+    public string? Unit { get; set; }
 
     [StringLength(255)]
     public string? ImageUrl { get; set; }
 
     [StringLength(100)]
-    public string? Brand { get; set; } // Thương hiệu
+    public string? Brand { get; set; }
 
     [Column(TypeName = "decimal(12, 2)")]
-    public decimal? CostPrice { get; set; } // Giá nhập (để tính lợi nhuận)
+    public decimal? CostPrice { get; set; }
 
     public bool? IsActive { get; set; }
 
@@ -49,4 +49,3 @@ public partial class Product
     [InverseProperty("Product")]
     public virtual ICollection<InvoiceDetail> InvoiceDetails { get; set; } = new List<InvoiceDetail>();
 }
-

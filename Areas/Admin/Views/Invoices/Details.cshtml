@@ -1,4 +1,5 @@
 @using System.Collections.Generic
+@using QuanLyTiemCatToc.Helpers
 @model QuanLyTiemCatToc.Models.Invoice
 @{
     ViewData["Title"] = "Chi tiết hóa đơn";
@@ -8,6 +9,15 @@
         ["Cash"] = "Tiền mặt",
         ["Card"] = "Thẻ",
         ["Transfer"] = "Chuyển khoản"
+    };
+    Func<string, string> fulfillmentBadge = status => ProductOrderStatusHelper.Normalize(status) switch
+    {
+        ProductOrderStatusHelper.Completed => "badge badge-success",
+        ProductOrderStatusHelper.Shipping => "badge badge-info",
+        ProductOrderStatusHelper.Packing => "badge badge-primary",
+        ProductOrderStatusHelper.Confirmed => "badge badge-primary",
+        ProductOrderStatusHelper.Cancelled => "badge badge-danger",
+        _ => "badge badge-warning"
     };
 }
 
@@ -35,6 +45,18 @@
                                     var paymentLabel = string.IsNullOrEmpty(paymentKey) ? "-" : paymentTranslations.TryGetValue(paymentKey, out string methodLabel) ? methodLabel : paymentKey;
                                 }
                                 <strong>Phương thức thanh toán:</strong> @paymentLabel
+                                @if (!string.IsNullOrWhiteSpace(Model.FulfillmentStatus))
+                                {
+                                    var normalizedStatus = ProductOrderStatusHelper.Normalize(Model.FulfillmentStatus);
+                                    <br />
+                                    <strong>Trạng thái giao:</strong>
+                                    <span class="@fulfillmentBadge(normalizedStatus)">@ProductOrderStatusHelper.Translate(normalizedStatus)</span>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(Model.ShippingAddress))
+                                {
+                                    <br />
+                                    <strong>Địa chỉ giao:</strong> @Model.ShippingAddress
+                                }
                             </div>
                             <div class="col-sm-6">
                                 <strong>Khách hàng:</strong> @(Model.Customer?.FullName ?? "-")<br />

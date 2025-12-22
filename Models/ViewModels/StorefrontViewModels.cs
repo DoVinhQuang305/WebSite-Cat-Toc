@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using QuanLyTiemCatToc.Helpers;
 using QuanLyTiemCatToc.Models;
 
 namespace QuanLyTiemCatToc.Models.ViewModels;
@@ -61,4 +62,13 @@ public class CustomerProductsViewModel
     public CartViewModel Cart { get; set; } = new();
     public List<ProductCardViewModel> PurchasedProducts { get; set; } = new();
     public List<ProductCardViewModel> RecommendedProducts { get; set; } = new();
+}
+
+public class OrderStatusViewModel
+{
+    public Invoice Invoice { get; set; } = null!;
+    public string? ShippingAddress { get; set; }
+    public string? ContactName { get; set; }
+    public string? ContactPhone { get; set; }
+    public string FulfillmentStatus { get; set; } = ProductOrderStatusHelper.Pending;
 }

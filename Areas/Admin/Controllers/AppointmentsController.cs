@@ -2,6 +2,7 @@ using System.Linq;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using QuanLyTiemCatToc.Models;
@@ -25,6 +26,12 @@ namespace QuanLyTiemCatToc.Areas.Admin.Controllers
         public AppointmentsController(QuanLyTiemCatTocContext context)
         {
             _context = context;
+        }
+
+        public override void OnActionExecuting(ActionExecutingContext context)
+        {
+            ViewBag.ActiveMenu = "Appointments";
+            base.OnActionExecuting(context);
         }
 
         public async Task<IActionResult> Index(string? status, DateTime? fromDate, DateTime? toDate, int page = 1, int pageSize = 10)
