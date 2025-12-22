@@ -1,0 +1,86 @@
+@using System.Collections.Generic
+@using System.Linq
+@model IEnumerable<QuanLyTiemCatToc.Models.Appointment>
+@{
+    ViewData["Title"] = "Lịch hẹn của tôi";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+<section class="container" style="padding:24px 0;">
+    <h1 style="margin:0 0 16px;">Lịch hẹn của tôi</h1>
+    <form method="post" style="display:flex; gap:12px; align-items:end; margin-bottom:24px; border:1px solid #eee; padding:16px; border-radius:8px;">
+        @Html.AntiForgeryToken()
+        <div style="flex:1;">
+            <label>Số điện thoại</label>
+            <input class="form-control" type="tel" name="phone" value="@ViewBag.Phone" placeholder="Nhập số điện thoại đã đặt lịch" required />
+        </div>
+        <button class="btn primary" type="submit">Tìm kiếm</button>
+    </form>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div style="border:1px solid #28a745; color:#155724; background:#d4edda; padding:12px; border-radius:8px; margin-bottom:16px;">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        var statusTranslations = new Dictionary<string, string>
+        {
+            ["Pending"] = "Chờ xác nhận",
+            ["Confirmed"] = "Đã xác nhận",
+            ["Completed"] = "Hoàn thành",
+            ["Cancelled"] = "Đã hủy",
+            ["No-show"] = "Vắng mặt"
+        };
+
+        <div style="display:grid; gap:12px;">
+            @foreach (var apt in Model)
+            {
+                var serviceNames = apt.AppointmentDetails?
+                    .Where(x => x.Service != null)
+                    .Select(x => x.Service!.ServiceName)
+                    .Distinct()
+                    .ToList() ?? new List<string>();
+
+                var serviceDisplay = serviceNames.Any() ? string.Join(", ", serviceNames) : "Đang cập nhật";
+                <div style="border:1px solid #eee; border-radius:12px; padding:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <div style="font-weight:600; margin-bottom:4px;">@serviceDisplay</div>
+                            <div style="color:#666; font-size:14px;">@apt.AppointmentDate.ToString("dd/MM/yyyy") @apt.AppointmentTime.ToString("HH:mm")</div>
+                            <div style="color:#666; font-size:14px;">Nhân viên: @(apt.Staff?.FullName ?? "Chưa phân công")</div>
+                        </div>
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            @{
+                                var statusClass = apt.Status switch
+                                {
+                                    "Completed" => "background:#28a745; color:#fff;",
+                                    "Confirmed" => "background:#007bff; color:#fff;",
+                                    "Cancelled" => "background:#dc3545; color:#fff;",
+                                    _ => "background:#ffc107; color:#000;"
+                                };
+                                var statusKey = string.IsNullOrWhiteSpace(apt.Status) ? "Pending" : apt.Status;
+                                var statusLabel = statusTranslations.TryGetValue(statusKey, out string label) ? label : statusKey;
+                            }
+                            <span style="padding:4px 8px; border-radius:4px; font-size:12px; @statusClass">@statusLabel</span>
+                            @if (apt.Status != "Completed" && apt.Status != "Cancelled")
+                            {
+                                <form method="post" action="/Appointments/Cancel/@apt.AppointmentId" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn" type="submit" style="padding:6px 12px; font-size:14px; background:#dc3545; color:#fff; border:none;">Hủy</button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else if (ViewBag.Phone != null)
+    {
+        <div style="text-align:center; padding:40px; color:#666;">Không tìm thấy lịch hẹn nào.</div>
+    }
+</section>
+

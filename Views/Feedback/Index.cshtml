@@ -1,0 +1,48 @@
+@model IEnumerable<QuanLyTiemCatToc.Models.Feedback>
+@{
+    ViewData["Title"] = "Đánh giá";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+<section class="container" style="padding:24px 0;">
+    <h1 style="margin:0 0 16px;">Đánh giá</h1>
+    <div style="margin-bottom:24px;">
+        <a class="btn primary" href="/Feedback/Create">Viết đánh giá</a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div style="display:grid; gap:16px;">
+            @foreach (var fb in Model)
+            {
+                <div style="border:1px solid #eee; border-radius:12px; padding:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:8px;">
+                        <div>
+                            <div style="font-weight:600; margin-bottom:4px;">@fb.Customer?.FullName</div>
+                            <div style="color:#666; font-size:14px;">@fb.CreatedAt?.ToString("dd/MM/yyyy")</div>
+                        </div>
+                        <div style="color:#ffc107;">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <i class="fas fa-star@(i <= (fb.Rating ?? 0) ? "" : "-o")"></i>
+                            }
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(fb.Comment))
+                    {
+                        <div style="margin-top:8px; color:#333;">@fb.Comment</div>
+                    }
+                    @if (fb.Service != null)
+                    {
+                        <div style="margin-top:8px; font-size:12px; color:#666;">Dịch vụ: @fb.Service.ServiceName</div>
+                    }
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div style="text-align:center; padding:40px; color:#666;">Chưa có đánh giá nào.</div>
+    }
+</section>
+

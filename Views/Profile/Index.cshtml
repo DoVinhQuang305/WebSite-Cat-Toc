@@ -1,0 +1,37 @@
+@model QuanLyTiemCatToc.Models.User
+@{
+    ViewData["Title"] = "Hồ sơ";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+<section class="container" style="padding:24px 0;">
+    <h1 style="margin:0 0 16px;">Hồ sơ của tôi</h1>
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div style="border:1px solid #28a745; color:#155724; background:#d4edda; padding:12px; border-radius:8px; margin-bottom:16px;">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+    <form method="post" style="max-width:600px; border:1px solid #eee; border-radius:12px; padding:20px;">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="userId" value="@Model.UserId" />
+        <div style="margin-bottom:12px;">
+            <label>Họ tên</label>
+            <input class="form-control" type="text" name="fullName" value="@Model.FullName" required />
+        </div>
+        <div style="margin-bottom:12px;">
+            <label>Email</label>
+            <input class="form-control" type="email" name="email" value="@Model.Email" required />
+        </div>
+        <div style="margin-bottom:12px;">
+            <label>Số điện thoại</label>
+            <input class="form-control" type="tel" name="phone" value="@Model.Phone" />
+        </div>
+        <div style="margin-bottom:12px;">
+            <label>Mật khẩu mới (để trống nếu giữ nguyên)</label>
+            <input class="form-control" type="password" name="newPassword" />
+        </div>
+        <button class="btn primary" type="submit">Lưu thay đổi</button>
+    </form>
+</section>
+

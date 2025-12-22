@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Liên hệ";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+<section class="container" style="padding:24px 0;">
+    <h1 style="margin:0 0 16px;">Liên hệ</h1>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:24px;">
+        <div>
+            <h3 style="margin:0 0 12px;">Thông tin liên hệ</h3>
+            <div style="margin-bottom:12px;">
+                <strong>Địa chỉ:</strong><br />
+                123 Đường ABC, Quận XYZ, TP.HCM
+            </div>
+            <div style="margin-bottom:12px;">
+                <strong>Số điện thoại:</strong><br />
+                <a href="tel:0123456789">0123 456 789</a>
+            </div>
+            <div style="margin-bottom:12px;">
+                <strong>Email:</strong><br />
+                <a href="mailto:contact@barber.com">contact@barber.com</a>
+            </div>
+            <div>
+                <strong>Giờ làm việc:</strong><br />
+                Thứ 2 - Chủ nhật: 09:00 - 20:00
+            </div>
+        </div>
+        <div>
+            <h3 style="margin:0 0 12px;">Bản đồ</h3>
+            <div style="width:100%; height:300px; background:#f0f0f0; border:1px solid #eee; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#666;">
+                <div style="text-align:center;">
+                    <i class="fas fa-map-marker-alt" style="font-size:32px; margin-bottom:8px;"></i><br />
+                    Bản đồ Google Maps<br />
+                    <small>(Nhúng iframe Google Maps tại đây)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top:32px; border-top:1px solid #eee; padding-top:24px;">
+        <h3 style="margin:0 0 12px;">Gửi phản hồi</h3>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div style="border:1px solid #28a745; color:#155724; background:#d4edda; padding:12px; border-radius:8px; margin-bottom:16px;">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+        <form method="post" style="max-width:600px;">
+            <div style="margin-bottom:12px;">
+                <label>Họ tên</label>
+                <input class="form-control" type="text" name="fullName" required />
+            </div>
+            <div style="margin-bottom:12px;">
+                <label>Email</label>
+                <input class="form-control" type="email" name="email" required />
+            </div>
+            <div style="margin-bottom:12px;">
+                <label>Nội dung</label>
+                <textarea class="form-control" name="message" rows="5" required></textarea>
+            </div>
+            <button class="btn primary" type="submit">Gửi</button>
+        </form>
+    </div>
+</section>
+
