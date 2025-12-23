@@ -322,6 +322,13 @@ namespace QuanLyTiemCatToc.Areas.Admin.Controllers
                 ModelState.AddModelError("", "Vui lòng chọn ít nhất một dịch vụ.");
             }
 
+            // Giữ nguyên khách hàng cũ nếu form không gửi lên (tránh lỗi "Customer is required" khi chỉ đổi trạng thái)
+            if (!Request.Form.ContainsKey("CustomerId") || string.IsNullOrWhiteSpace(Request.Form["CustomerId"]))
+            {
+                appointment.CustomerId = existingAppointment.CustomerId;
+                ModelState.Remove(nameof(appointment.CustomerId));
+            }
+
             if (ModelState.IsValid)
             {
                 existingAppointment.CustomerId = appointment.CustomerId;

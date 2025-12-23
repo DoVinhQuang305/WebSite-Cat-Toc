@@ -5,27 +5,8 @@
     ViewData["Title"] = "Trạng thái đơn hàng";
     Layout = "~/Views/Shared/_PublicLayout.cshtml";
 
-    var statusLabels = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-    {
-        [ProductOrderStatusHelper.Pending] = "Chờ xác nhận",
-        [ProductOrderStatusHelper.Confirmed] = "Đã xác nhận",
-        [ProductOrderStatusHelper.Packing] = "Đang chuẩn bị",
-        [ProductOrderStatusHelper.Shipping] = "Đang giao",
-        [ProductOrderStatusHelper.Completed] = "Đã giao xong",
-        [ProductOrderStatusHelper.Cancelled] = "Đã hủy"
-    };
-    var statusSteps = new[]
-    {
-        ProductOrderStatusHelper.Pending,
-        ProductOrderStatusHelper.Confirmed,
-        ProductOrderStatusHelper.Packing,
-        ProductOrderStatusHelper.Shipping,
-        ProductOrderStatusHelper.Completed
-    };
     var currentStatus = ProductOrderStatusHelper.Normalize(Model.FulfillmentStatus);
     var isCancelled = currentStatus.Equals(ProductOrderStatusHelper.Cancelled, StringComparison.OrdinalIgnoreCase);
-    var currentStepIndex = Array.IndexOf(statusSteps, currentStatus);
-    if (currentStepIndex < 0) currentStepIndex = 0;
     Func<string, string> badgeClass = status => status switch
     {
         ProductOrderStatusHelper.Completed => "badge bg-success",
@@ -42,7 +23,7 @@
         <h1 class="fw-semibold mb-1">Đơn hàng #@Model.Invoice.InvoiceId</h1>
         <div class="d-flex align-items-center gap-3 flex-wrap">
             <small class="text-muted">Đặt lúc @Model.Invoice.CreatedAt?.ToString("dd/MM/yyyy HH:mm")</small>
-            <span class="@badgeClass(currentStatus)">@statusLabels.GetValueOrDefault(currentStatus, currentStatus)</span>
+            <span class="@badgeClass(currentStatus)">@ProductOrderStatusHelper.Translate(currentStatus)</span>
         </div>
     </div>
     <div class="d-flex gap-2">
@@ -59,32 +40,17 @@
     <div class="col-lg-8">
         <div class="card bg-dark border-secondary-subtle shadow-sm mb-3">
             <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                    <h5 class="card-title mb-0">Tiến độ giao hàng</h5>
-                    <small class="text-muted">Trạng thái cập nhật theo thời gian thực</small>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h5 class="card-title mb-0">Trạng thái hiện tại</h5>
+                    <span class="@badgeClass(currentStatus)">@ProductOrderStatusHelper.Translate(currentStatus)</span>
                 </div>
-                <div class="status-track">
-                    @for (int i = 0; i < statusSteps.Length; i++)
+                <p class="text-muted small mb-0 mt-2">
+                    Chúng tôi chỉ hiển thị trạng thái mới nhất của đơn hàng để bạn theo dõi nhanh.
+                    @if (isCancelled)
                     {
-                        var step = statusSteps[i];
-                        var isDone = !isCancelled && i <= currentStepIndex;
-                        var isActive = !isCancelled && i == currentStepIndex;
-                        <div class="status-step @(isDone ? "done" : "") @(isActive ? "active" : "")">
-                            <div class="dot"></div>
-                            <div class="label">@statusLabels.GetValueOrDefault(step, step)</div>
-                        </div>
-                        if (i < statusSteps.Length - 1)
-                        {
-                            <div class="status-connector @(isDone ? "done" : "")"></div>
-                        }
+                        <span class="text-danger fw-semibold">Đơn hàng đã bị hủy.</span>
                     }
-                </div>
-                @if (isCancelled)
-                {
-                    <div class="alert alert-danger mt-3 mb-0">
-                        Đơn hàng đã bị hủy. Nếu cần hỗ trợ, vui lòng liên hệ cửa hàng để được xử lý.
-                    </div>
-                }
+                </p>
             </div>
         </div>
 
