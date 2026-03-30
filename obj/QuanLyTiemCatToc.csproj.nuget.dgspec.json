@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\taoka\\Documents\\Do_an\\CNPM\\QuanLyTiemCatToc\\QuanLyTiemCatToc\\QuanLyTiemCatToc.csproj": {}
+    "C:\\Users\\dovin\\Downloads\\QuanLyTiemCatToc\\QuanLyTiemCatToc\\QuanLyTiemCatToc.csproj": {}
   },
   "projects": {
-    "C:\\Users\\taoka\\Documents\\Do_an\\CNPM\\QuanLyTiemCatToc\\QuanLyTiemCatToc\\QuanLyTiemCatToc.csproj": {
+    "C:\\Users\\dovin\\Downloads\\QuanLyTiemCatToc\\QuanLyTiemCatToc\\QuanLyTiemCatToc.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\taoka\\Documents\\Do_an\\CNPM\\QuanLyTiemCatToc\\QuanLyTiemCatToc\\QuanLyTiemCatToc.csproj",
+        "projectUniqueName": "C:\\Users\\dovin\\Downloads\\QuanLyTiemCatToc\\QuanLyTiemCatToc\\QuanLyTiemCatToc.csproj",
         "projectName": "QuanLyTiemCatToc",
-        "projectPath": "C:\\Users\\taoka\\Documents\\Do_an\\CNPM\\QuanLyTiemCatToc\\QuanLyTiemCatToc\\QuanLyTiemCatToc.csproj",
-        "packagesPath": "C:\\Users\\taoka\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\taoka\\Documents\\Do_an\\CNPM\\QuanLyTiemCatToc\\QuanLyTiemCatToc\\obj\\",
+        "projectPath": "C:\\Users\\dovin\\Downloads\\QuanLyTiemCatToc\\QuanLyTiemCatToc\\QuanLyTiemCatToc.csproj",
+        "packagesPath": "C:\\Users\\dovin\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\dovin\\Downloads\\QuanLyTiemCatToc\\QuanLyTiemCatToc\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\taoka\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dovin\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],

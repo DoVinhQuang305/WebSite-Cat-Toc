@@ -41,13 +41,13 @@ public partial class QuanLyTiemCatTocContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=QuanLyTiemCatToc;Trusted_Connection=True;MultipleActiveResultSets=True;TrustServerCertificate=True");
+        => optionsBuilder.UseSqlServer("Server=LAPTOP-OM0VDEGL\\MSSQLSERVER08;Database=QuanLyTiemCatToc;Trusted_Connection=True;MultipleActiveResultSets=True;TrustServerCertificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Appointment>(entity =>
         {
-            entity.HasKey(e => e.AppointmentId).HasName("PK__Appointm__8ECDFCA215E4CD51");
+            entity.HasKey(e => e.AppointmentId).HasName("PK__Appointm__8ECDFCA2BE412FAE");
 
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Status).HasDefaultValue("Pending");
@@ -61,7 +61,7 @@ public partial class QuanLyTiemCatTocContext : DbContext
 
         modelBuilder.Entity<AppointmentDetail>(entity =>
         {
-            entity.HasKey(e => e.AppointmentDetailId).HasName("PK__Appointm__B475AC1545A55219");
+            entity.HasKey(e => e.AppointmentDetailId).HasName("PK__Appointm__B475AC15BEBFD561");
 
             entity.Property(e => e.Quantity).HasDefaultValue(1);
 
@@ -72,14 +72,14 @@ public partial class QuanLyTiemCatTocContext : DbContext
 
         modelBuilder.Entity<Customer>(entity =>
         {
-            entity.HasKey(e => e.CustomerId).HasName("PK__Customer__A4AE64B841846C3B");
+            entity.HasKey(e => e.CustomerId).HasName("PK__Customer__A4AE64B8BA07B55E");
 
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("(getdate())");
         });
 
         modelBuilder.Entity<Feedback>(entity =>
         {
-            entity.HasKey(e => e.FeedbackId).HasName("PK__Feedback__6A4BEDF6494D697F");
+            entity.HasKey(e => e.FeedbackId).HasName("PK__Feedback__6A4BEDF61C134A89");
 
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("(getdate())");
 
@@ -96,7 +96,7 @@ public partial class QuanLyTiemCatTocContext : DbContext
 
         modelBuilder.Entity<Invoice>(entity =>
         {
-            entity.HasKey(e => e.InvoiceId).HasName("PK__Invoices__D796AAD59645436F");
+            entity.HasKey(e => e.InvoiceId).HasName("PK__Invoices__D796AAD556AA640E");
 
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Discount).HasDefaultValue(0m);
@@ -115,7 +115,7 @@ public partial class QuanLyTiemCatTocContext : DbContext
 
         modelBuilder.Entity<InvoiceDetail>(entity =>
         {
-            entity.HasKey(e => e.InvoiceDetailId).HasName("PK__InvoiceD__1F1578F18E67EFEA");
+            entity.HasKey(e => e.InvoiceDetailId).HasName("PK__InvoiceD__1F1578F1BBCC6025");
 
             entity.Property(e => e.Quantity).HasDefaultValue(1);
             entity.Property(e => e.Subtotal).HasComputedColumnSql("([Quantity]*[UnitPrice])", true);
@@ -141,24 +141,24 @@ public partial class QuanLyTiemCatTocContext : DbContext
 
         modelBuilder.Entity<Role>(entity =>
         {
-            entity.HasKey(e => e.RoleId).HasName("PK__Roles__8AFACE3AC9FB712C");
+            entity.HasKey(e => e.RoleId).HasName("PK__Roles__8AFACE3A5A963E4C");
         });
 
         modelBuilder.Entity<Service>(entity =>
         {
-            entity.HasKey(e => e.ServiceId).HasName("PK__Services__C51BB0EA7DAAAAD1");
+            entity.HasKey(e => e.ServiceId).HasName("PK__Services__C51BB0EAB966E86E");
 
             entity.Property(e => e.IsActive).HasDefaultValue(true);
         });
 
         modelBuilder.Entity<Shift>(entity =>
         {
-            entity.HasKey(e => e.ShiftId).HasName("PK__Shifts__C0A838E16B7D5FFF");
+            entity.HasKey(e => e.ShiftId).HasName("PK__Shifts__C0A838E11754E56A");
         });
 
         modelBuilder.Entity<Stat>(entity =>
         {
-            entity.HasKey(e => e.StatId).HasName("PK__Stats__3A162D1E22C63A33");
+            entity.HasKey(e => e.StatId).HasName("PK__Stats__3A162D1EC1E4EB0D");
 
             entity.Property(e => e.Month).IsFixedLength();
 
@@ -169,7 +169,7 @@ public partial class QuanLyTiemCatTocContext : DbContext
 
         modelBuilder.Entity<User>(entity =>
         {
-            entity.HasKey(e => e.UserId).HasName("PK__Users__1788CCACB0EA2A55");
+            entity.HasKey(e => e.UserId).HasName("PK__Users__1788CCACFDC863CD");
 
             entity.Property(e => e.CommissionPercent).HasDefaultValue(0.0);
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("(getdate())");

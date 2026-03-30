@@ -1,0 +1,1 @@
+﻿C:\Users\taoka\Documents\Do_an\NNPTUDM\QuanLyTiemCatToc\QuanLyTiemCatToc\Controllers\Api\FeedbackApiController.cs(115,29): error CS0173: Type of conditional expression cannot be determined because there is no implicit conversion between 'int' and '<null>' [C:\Users\taoka\Documents\Do_an\NNPTUDM\QuanLyTiemCatToc\QuanLyTiemCatToc\QuanLyTiemCatToc.csproj]

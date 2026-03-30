@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 namespace QuanLyTiemCatToc.Controllers.Api;
 
 [ApiController]
-[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme + ",CookieAuth", Roles = "Staff")]
+[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Staff")]
 public abstract class StaffApiControllerBase : ControllerBase
 {
     protected int? GetStaffId()

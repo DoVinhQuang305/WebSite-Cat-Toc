@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace QuanLyTiemCatToc.Models;
 
-[Index("RoleName", Name = "UQ__Roles__8A2B616033E95E1B", IsUnique = true)]
+[Index("RoleName", Name = "UQ__Roles__8A2B616072683A72", IsUnique = true)]
 public partial class Role
 {
     [Key]
